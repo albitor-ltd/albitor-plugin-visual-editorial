@@ -1,0 +1,20 @@
+{
+  "name": "editorial",
+  "displayName": "Editorial visual language",
+  "version": "0.1.0",
+  "category": "general",
+  "description": "A type-led, art-directed visual language for delivered web apps: warm paper and ink with one rust accent, serif display type over a clean sans UI, asymmetric generous margins, hairlines and no shadows. Applied as a pure CSS/token layer over the app's chosen design system — best for marketing, portfolio, publishing, and premium services.",
+  "author": {
+    "name": "Albitor Ltd",
+    "email": "jamie@albitor.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "visual-language",
+    "editorial",
+    "style",
+    "typography",
+    "magazine",
+    "css-tokens"
+  ]
+}

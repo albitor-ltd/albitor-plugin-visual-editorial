@@ -1,0 +1,242 @@
+/*
+ * Editorial visual language — the concrete CSS/token layer.
+ *
+ * This file ships AFTER the app's design-system stylesheet, so its rules win at
+ * equal specificity. It restyles the SURFACE of the design system's existing
+ * components: it never rebuilds them. The design-system components keep their
+ * structure, semantics, and classes.
+ *
+ * Brand-palette substitution (the only colours you must touch):
+ *   --vs-rust   placeholder accent  -> the app's brand accent
+ *   --vs-paper  warm paper          -> the brand's warm neutral, if it has one
+ *   --vs-ink    warm ink            -> the brand's dark neutral, if it has one
+ * The hairline tones derive from paper/ink and stay unless overridden.
+ */
+
+@layer visual-language {
+  :root {
+    /* Colour roles — paper + ink + one rust accent, used sparingly. */
+    --vs-paper: #faf7f1;
+    --vs-ink: #1c1a17;
+    --vs-body: #2a2620;
+    --vs-muted: #6b635a;
+    --vs-rust: #8a3b25; /* placeholder — swap for the brand accent */
+    --vs-hairline-strong: #c9c1b4;
+    --vs-hairline: #ddd6ca;
+    --vs-hairline-soft: #e3ddd2;
+
+    /* Semantic status tones (the only other colours; keep them muted). */
+    --vs-success: #3d6b35;
+    --vs-warning: #9a6a12;
+    --vs-info: #34536e;
+    --vs-danger: #8a3b25;
+
+    /* Type — serif display over a clean sans UI. */
+    --vs-font-display: Georgia, "Times New Roman", serif;
+    --vs-font-ui: "Avenir Next", "Segoe UI", -apple-system, Roboto, sans-serif;
+
+    /* Shape & depth — hairlines, flat, no shadows, barely-rounded. */
+    --vs-radius: 2px;
+
+    /* Motion — slow fades; type is the hero. */
+    --vs-duration-slow: 300ms;
+    --vs-ease: ease;
+  }
+
+  /* Surface — paper, ink, and the sans UI as the app's base. */
+  body {
+    background: var(--vs-paper);
+    color: var(--vs-ink);
+    font-family: var(--vs-font-ui);
+  }
+
+  /* Display type — serif, calm authority. */
+  h1, h2, h3,
+  .ds-header__brand,
+  .card__title,
+  .empty__title {
+    font-family: var(--vs-font-display);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em { font-style: italic; }
+
+  /* Kickers — the rust accent lives here: small-caps labels above headings. */
+  .kicker,
+  .hero__kicker,
+  .block__label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--vs-rust);
+  }
+
+  /* Layout — asymmetric, generous margins; hierarchy by type & space. */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 12px 40px;
+    align-items: end;
+    margin: 72px 0 80px;
+  }
+  .hero__kicker { grid-column: 1 / -1; }
+  .hero__title { margin: 0; }
+  .hero__sub {
+    margin: 0;
+    color: var(--vs-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 34ch;
+  }
+  .hero__actions { grid-column: 1 / -1; }
+
+  /* Hairlines — structure by 1px rules, not boxes. */
+  .ds-header {
+    padding: 18px 0 26px;
+    border-bottom: 1px solid var(--vs-hairline);
+  }
+  .block {
+    padding: 26px 0;
+    border-top: 1px solid var(--vs-hairline);
+  }
+  .block__label { margin-bottom: 20px; }
+
+  /* Nav — quiet links; the rust marks the current page only. */
+  .ds-nav-link {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vs-muted);
+    padding: 6px 10px;
+  }
+  .ds-nav-link[aria-current] { color: var(--vs-rust); }
+
+  /* Buttons — flat, squared, quiet; the primary is ink, not the accent. */
+  .btn { font-size: 14px; }
+  .btn--primary {
+    background: var(--vs-ink);
+    color: var(--vs-paper);
+    padding: 12px 26px;
+    border-radius: var(--vs-radius);
+    border: 0;
+  }
+  .btn--secondary {
+    background: transparent;
+    color: var(--vs-ink);
+    border: 1px solid var(--vs-hairline-strong);
+    padding: 11px 25px;
+    border-radius: var(--vs-radius);
+  }
+  .btn--danger {
+    color: var(--vs-rust);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    background: transparent;
+    border: 0;
+  }
+  .btn--sm { padding: 8px 18px; }
+
+  /* Inputs — borderless, underlined; focus carries the rust. */
+  .input, .select {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--vs-hairline-strong);
+    border-radius: 0;
+    padding: 8px 0;
+    color: var(--vs-ink);
+  }
+  .input:focus, .select:focus {
+    outline: none;
+    border-bottom-color: var(--vs-rust);
+  }
+  .invalid-text {
+    font-size: 12px;
+    color: var(--vs-rust);
+  }
+  .choice input { accent-color: var(--vs-rust); }
+
+  /* Labels & captions — quiet, uppercase where they annotate. */
+  .label { font-size: 12px; letter-spacing: 0.04em; color: var(--vs-muted); }
+
+  /* Tables — hairline rows; the caption is an italic serif aside. */
+  .table caption {
+    text-align: left;
+    font-family: var(--vs-font-display);
+    font-style: italic;
+    color: var(--vs-muted);
+    padding: 0 0 12px;
+  }
+  .table th {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--vs-muted);
+    text-align: left;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--vs-hairline-strong);
+  }
+  .table td {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--vs-hairline-soft);
+    color: var(--vs-body);
+    font-size: 14px;
+  }
+
+  /* Tags — text-only status, tone via colour not fill. */
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 0;
+  }
+  .tag--green { color: var(--vs-success); }
+  .tag--amber { color: var(--vs-warning); }
+  .tag--red { color: var(--vs-danger); }
+  .tag--blue { color: var(--vs-info); }
+
+  /* Cards — a 2px ink rule opens the card; the body stays quiet. */
+  .card {
+    border-top: 2px solid var(--vs-ink);
+    padding: 20px 0 8px;
+  }
+  .card__title { font-size: 22px; }
+  .card__body { color: var(--vs-muted); font-size: 14px; line-height: 1.6; }
+
+  /* Empty states — dashed hairline, serif title, no fill. */
+  .empty { border: 1px dashed var(--vs-hairline-strong); }
+  .empty__title { font-size: 24px; }
+  .empty__msg { color: var(--vs-muted); }
+
+  /* Notifications — a quiet bordered row; the tone is the title's colour. */
+  .notify {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--vs-hairline-soft);
+  }
+  .notify__title {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vs-body);
+  }
+  .notify__msg { color: var(--vs-muted); font-size: 14px; }
+  .notify--info .notify__title { color: var(--vs-info); }
+  .notify--success .notify__title { color: var(--vs-success); }
+  .notify--error .notify__title { color: var(--vs-danger); }
+
+  /* Motion — slow fades only. */
+  .btn, .ds-nav-link, .input, .select {
+    transition: background-color var(--vs-duration-slow) var(--vs-ease),
+                color var(--vs-duration-slow) var(--vs-ease),
+                border-color var(--vs-duration-slow) var(--vs-ease);
+  }
+}
