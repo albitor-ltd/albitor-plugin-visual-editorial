@@ -1,6 +1,6 @@
 ---
 name: editorial
-description: Use when building or reviewing the surface of a delivered web app whose chosen visual language is the editorial style — the magazine look. Type-led and art-directed: warm paper and ink with one rust accent, serif display type over a clean sans UI, italic pull-quotes, small-caps kickers, asymmetric generous margins, hairlines and flat surfaces with no shadows, and slow fades in motion. Applied as a pure CSS/token layer over the app's design system, never as a rebuild of its components. Best for marketing, portfolio, publishing, and premium services.
+description: Use when building or reviewing the surface of a delivered web app whose chosen visual language is the editorial style — the magazine look. Type-led and art-directed. Warm paper and ink with one rust accent; serif display type over a clean sans UI; italic pull-quotes; small-caps kickers; asymmetric generous margins; hairlines and flat surfaces with no shadows; slow fades in motion. Applied as a pure CSS/token layer over the app's design system, never as a rebuild of its components. Best for marketing, portfolio, publishing, and premium services.
 metadata:
   capability: visual-language
 ---
